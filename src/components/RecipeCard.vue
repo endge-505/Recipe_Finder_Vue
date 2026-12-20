@@ -3,7 +3,7 @@
     <div class="recipe-image" :style="{ backgroundColor: recipe.color }">
       <img
         v-if="recipe.image && !imageFailed"
-        :src="recipe.image"
+        :src="imgUrl(recipe.image)"
         :alt="recipe.name"
         class="recipe-photo"
         @error="imageFailed = true"
@@ -34,6 +34,13 @@ defineProps({
 
 const emit = defineEmits(['select', 'favorite'])
 const imageFailed = ref(false)
+
+const imgUrl = (path) => {
+  if (!path) return ''
+  if (path.startsWith('http')) return path
+  const base = import.meta.env.BASE_URL || '/'
+  return base.replace(/\/$/, '') + (path.startsWith('/') ? path : '/' + path)
+}
 </script>
 
 <style scoped>
@@ -52,7 +59,7 @@ const imageFailed = ref(false)
 }
 
 .recipe-image {
-  height: 220px;
+  height: 240px;
   display: flex;
   align-items: center;
   justify-content: center;

@@ -1,6 +1,6 @@
 <template>
   <div class="home">
-    <h1>🍽 Поиск рецептов</h1>
+    <h1> Поиск рецептов</h1>
     <p class="subtitle">Введите название продукта или блюда </p>
 
     <div class="search-box">
