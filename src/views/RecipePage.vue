@@ -54,6 +54,13 @@ const router = useRouter()
 const store = useRecipesStore()
 const imageFailed = ref(false)
 
+const imgUrl = (path) => {
+  if (!path) return ''
+  if (path.startsWith('http')) return path
+  const base = import.meta.env.BASE_URL || '/'
+  return base.replace(/\/$/, '') + (path.startsWith('/') ? path : '/' + path)
+}
+
 const recipe = computed(() => {
   const id = route.params.id
   if (!id) return null
