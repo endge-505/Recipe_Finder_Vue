@@ -5,7 +5,7 @@
     <div class="recipe-header">
       <img
         v-if="recipe.image && !imageFailed"
-        :src="recipe.image"
+        :src="imgUrl(recipe.image)"
         :alt="recipe.name || 'Рецепт'"
         class="recipe-photo"
         @error="imageFailed = true"
